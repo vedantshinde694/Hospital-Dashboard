@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hospital Patient Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font-family: Arial, sans-serif; padding: 24px; background:#f6f7fb; }
+      .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+      h1 { margin-top: 0; }
+      .uploader { margin-bottom: 16px; }
+      .note { font-size: 0.9rem; color: #555; margin-bottom: 12px; }
+      .img-wrap { text-align:center; margin-top: 18px; }
+      .btn { background:#2b6cb0; color:white; padding: 8px 12px; border-radius:6px; border:none; cursor:pointer; }
+      .btn:disabled { opacity:0.6; cursor:not-allowed; }
+      .footer { margin-top:18px; font-size:0.85rem; color:#666; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hospital Patient Data Dashboard</h1>
+      <p class="note">Upload a CSV with columns: <code>Name, Age, Gender, Disease, AdmissionDate, DischargeDate</code></p>
+
+      <form action="/" method="post" enctype="multipart/form-data">
+        <div class="uploader">
+          <input type="file" name="file" accept=".csv" required />
+          <button type="submit" class="btn">Upload & Generate Dashboard</button>
+        </div>
+      </form>
+
+      {% if error %}
+        <div style="color:#9b2c2c; background:#fff3f2; padding:10px; border-radius:6px;">{{ error }}</div>
+      {% endif %}
+
+      {% if img_url %}
+        <div class="img-wrap">
+          <h3>Dashboard</h3>
+          <img src="{{ img_url }}" alt="dashboard" style="max-width:100%; border:1px solid #ddd; border-radius:6px;" />
+        </div>
+      {% endif %}
+
+      <div class="footer">Sample dataset provided; try uploading <code>sample_data.csv</code> to see results.</div>
+    </div>
+  </body>
+</html>
